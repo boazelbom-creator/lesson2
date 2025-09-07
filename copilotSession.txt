@@ -1,0 +1,203 @@
+the first program
+
+write a code in bash that write the current date and time every 10 seconds into new line and write the line into a file named log.txt
+
+#!/bin/bash
+
+while true; do
+    echo "$(date '+%Y-%m-%d %H:%M:%S')" >> log.txt
+    sleep 10
+done
+
+the json format
+
+{
+  "project": "Automated Timestamp Logger",
+  "objective": "Develop a Bash script that logs the current system date and time to a file every 10 seconds until manually stopped.",
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Script Development",
+      "description": "Write a Bash script named log_writer.sh that continuously logs timestamps.",
+      "details": {
+        "loop": "while true",
+        "timestamp_format": "YYYY-MM-DD HH:MM:SS",
+        "output_file": "log.txt",
+        "interval_seconds": 10
+      }
+    },
+    {
+      "id": 2,
+      "title": "File Handling",
+      "description": "Ensure log.txt is created and writable.",
+      "details": {
+        "error_handling": "Gracefully handle permission errors",
+        "validation": "Ensure file is readable and within system limits"
+      }
+    },
+    {
+      "id": 3,
+      "title": "Execution Setup",
+      "description": "Prepare the script for execution.",
+      "steps": [
+        "Save the script as log_writer.sh",
+        "Make it executable using chmod +x log_writer.sh",
+        "Run the script with ./log_writer.sh"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Error Handling",
+      "description": "Account for edge cases during execution.",
+      "scenarios": [
+        "log.txt is not writable",
+        "System clock changes",
+        "Disk space runs out"
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Testing & Validation",
+      "description": "Verify script behavior and reliability.",
+      "checklist": [
+        "Timestamps are correctly formatted",
+        "Entries are logged every 10 seconds",
+        "Script runs continuously until interrupted"
+      ]
+    }
+  ],
+  "optional_enhancements": [
+    "Add log rotation based on size or time",
+    "Support configurable logging intervals via command-line arguments",
+    "Include log levels or custom messages",
+    "Enable remote logging to a server or database"
+  ]
+}
+
+
+second program
+
+write code in bash that every 7 second read the last line in a file named log.txt and print it to the terminal
+
+#!/bin/bash
+
+# Loop indefinitely
+while true; do
+    # Check if the file exists
+    if [[ -f "log.txt" ]]; then
+        # Print the last line of the file
+        tail -n 1 log.txt
+    else
+        echo "log.txt not found."
+    fi
+
+    # Wait for 7 seconds
+    sleep 7
+done
+
+{
+  "project": "Log Monitor Script",
+  "objective": "Create a Bash script that monitors a file named log.txt and prints its last line every 7 seconds. The script should run continuously and handle missing file scenarios gracefully.",
+  "tasks": {
+    "development": [
+      {
+        "id": "DEV-01",
+        "description": "Initialize Bash script structure with infinite loop",
+        "owner": "Developer",
+        "priority": "High",
+        "status": "Not Started"
+      },
+      {
+        "id": "DEV-02",
+        "description": "Implement file existence check for log.txt",
+        "owner": "Developer",
+        "priority": "High",
+        "status": "Not Started"
+      },
+      {
+        "id": "DEV-03",
+        "description": "Print last line using tail -n 1 if file exists",
+        "owner": "Developer",
+        "priority": "High",
+        "status": "Not Started"
+      },
+      {
+        "id": "DEV-04",
+        "description": "Print warning message if file is missing",
+        "owner": "Developer",
+        "priority": "Medium",
+        "status": "Not Started"
+      },
+      {
+        "id": "DEV-05",
+        "description": "Add 7-second sleep interval between reads",
+        "owner": "Developer",
+        "priority": "High",
+        "status": "Not Started"
+      },
+      {
+        "id": "DEV-06",
+        "description": "Ensure graceful termination on Ctrl+C",
+        "owner": "Developer",
+        "priority": "Medium",
+        "status": "Not Started"
+      }
+    ],
+    "testing": [
+      {
+        "id": "QA-01",
+        "test_case": "TC1",
+        "description": "log.txt exists with multiple lines",
+        "expected_outcome": "Last line printed every 7 seconds",
+        "owner": "QA",
+        "status": "Not Started"
+      },
+      {
+        "id": "QA-02",
+        "test_case": "TC2",
+        "description": "log.txt does not exist",
+        "expected_outcome": "Warning message printed every 7 seconds",
+        "owner": "QA",
+        "status": "Not Started"
+      },
+      {
+        "id": "QA-03",
+        "test_case": "TC3",
+        "description": "log.txt updated during execution",
+        "expected_outcome": "New last line printed as it changes",
+        "owner": "QA",
+        "status": "Not Started"
+      },
+      {
+        "id": "QA-04",
+        "test_case": "TC4",
+        "description": "Script terminated with Ctrl+C",
+        "expected_outcome": "Script stops gracefully",
+        "owner": "QA",
+        "status": "Not Started"
+      }
+    ],
+    "non_functional_requirements": {
+      "compatibility": "Must work on Unix-like systems (Linux, macOS)",
+      "efficiency": "Should consume minimal system resources",
+      "dependencies": "Must be written in Bash with no external dependencies"
+    },
+    "future_enhancements": [
+      {
+        "id": "FE-01",
+        "description": "Add timestamp to each printed line",
+        "priority": "Medium"
+      },
+      {
+        "id": "FE-02",
+        "description": "Allow configurable file name and interval via CLI args",
+        "priority": "High"
+      },
+      {
+        "id": "FE-03",
+        "description": "Log output to a separate monitoring file",
+        "priority": "Medium"
+      }
+    ]
+  }
+}
